@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artemis II — Spacecraft</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Artemis<span>II</span></div>
+  <div class="nav-links">
+    <a href="index.html">Trajectory</a>
+    <a href="spacecraft.html" class="active">Spacecraft</a>
+  </div>
+  <div class="nav-met" id="nav-met">MET +--h --m --s</div>
+</nav>
+
+<main class="spacecraft-page">
+
+  <header class="page-header">
+    <div class="header-left">
+      <div class="live-dot"></div>
+      <span class="live-label">Currently in flight</span>
+    </div>
+    <h1>Space Launch System</h1>
+    <p class="subtitle">Click any component to explore</p>
+  </header>
+
+  <div class="spacecraft-layout">
+
+    <div class="rocket-column">
+      <svg id="rocket" viewBox="0 0 240 560" xmlns="http://www.w3.org/2000/svg">
+
+        <!-- Launch Abort System -->
+        <g class="part" id="part-las" data-part="las">
+          <line x1="120" y1="12" x2="120" y2="38" stroke="#555" stroke-width="2"/>
+          <polygon points="120,6 113,24 127,24" fill="#2a2a2a" stroke="#444" stroke-width="1"/>
+          <rect x="113" y="24" width="14" height="16" rx="2" fill="#222" stroke="#444" stroke-width="1"/>
+        </g>
+
+        <!-- Orion crew module -->
+        <g class="part" id="part-orion" data-part="orion">
+          <polygon points="120,40 88,82 152,82" fill="#1a2a40" stroke="#2a4a70" stroke-width="1.5"/>
+          <rect x="88" y="82" width="64" height="36" rx="3" fill="#1a2a40" stroke="#2a4a70" stroke-width="1.5"/>
+          <!-- Windows -->
+          <circle cx="105" cy="95" r="6" fill="#0a1525" stroke="#3a6aaa" stroke-width="1"/>
+          <circle cx="120" cy="91" r="6" fill="#0a1525" stroke="#3a6aaa" stroke-width="1"/>
+          <circle cx="135" cy="95" r="6" fill="#0a1525" stroke="#3a6aaa" stroke-width="1"/>
+          <text x="120" y="110" text-anchor="middle" font-size="7" fill="#3a6aaa" font-family="DM Mono, monospace" letter-spacing="1">ORION CM</text>
+        </g>
+
+        <!-- Service module -->
+        <g class="part" id="part-esm" data-part="esm">
+          <rect x="88" y="118" width="64" height="50" rx="3" fill="#141e2c" stroke="#223344" stroke-width="1.5"/>
+          <!-- Solar arrays -->
+          <rect x="44" y="126" width="42" height="8" rx="2" fill="#0a1830" stroke="#1a3a60" stroke-width="1"/>
+          <rect x="154" y="126" width="42" height="8" rx="2" fill="#0a1830" stroke="#1a3a60" stroke-width="1"/>
+          <rect x="44" y="138" width="42" height="8" rx="2" fill="#0a1830" stroke="#1a3a60" stroke-width="1"/>
+          <rect x="154" y="138" width="42" height="8" rx="2" fill="#0a1830" stroke="#1a3a60" stroke-width="1"/>
+          <!-- Grid lines on arrays -->
+          <line x1="58" y1="126" x2="58" y2="134" stroke="#1a3a60" stroke-width="0.5"/>
+          <line x1="72" y1="126" x2="72" y2="134" stroke="#1a3a60" stroke-width="0.5"/>
+          <line x1="168" y1="126" x2="168" y2="134" stroke="#1a3a60" stroke-width="0.5"/>
+          <line x1="182" y1="126" x2="182" y2="134" stroke="#1a3a60" stroke-width="0.5"/>
+          <text x="120" y="147" text-anchor="middle" font-size="7" fill="#334455" font-family="DM Mono, monospace" letter-spacing="1">ESM</text>
+          <!-- ESM engine nozzle -->
+          <ellipse cx="120" cy="168" rx="14" ry="6" fill="#0a1020" stroke="#223344" stroke-width="1"/>
+        </g>
+
+        <!-- Adapter / interstage -->
+        <rect x="90" y="168" width="60" height="16" rx="2" fill="#0e161e" stroke="#1a2530" stroke-width="1"/>
+
+        <!-- ICPS upper stage -->
+        <g class="part" id="part-icps" data-part="icps">
+          <rect x="80" y="184" width="80" height="72" rx="3" fill="#0c1a28" stroke="#1a3040" stroke-width="1.5"/>
+          <!-- LOX/LH2 tank detail -->
+          <rect x="88" y="192" width="64" height="28" rx="2" fill="#081420" stroke="#142030" stroke-width="1"/>
+          <line x1="120" y1="192" x2="120" y2="220" stroke="#142030" stroke-width="0.5" stroke-dasharray="3,3"/>
+          <text x="103" y="210" text-anchor="middle" font-size="6" fill="#1a3a50" font-family="DM Mono">LH₂</text>
+          <text x="137" y="210" text-anchor="middle" font-size="6" fill="#1a3a50" font-family="DM Mono">LOX</text>
+          <text x="120" y="244" text-anchor="middle" font-size="7" fill="#334455" font-family="DM Mono, monospace" letter-spacing="1">ICPS</text>
+          <!-- RL10 engine -->
+          <ellipse cx="120" cy="256" rx="16" ry="7" fill="#081014" stroke="#1a3040" stroke-width="1"/>
+        </g>
+
+        <!-- Core stage -->
+        <g class="part" id="part-core" data-part="core">
+          <rect x="76" y="256" width="88" height="178" rx="4" fill="#0c1820" stroke="#1a2e40" stroke-width="1.5"/>
+          <!-- LH2 tank -->
+          <rect x="84" y="264" width="72" height="90" rx="2" fill="#081420" stroke="#112030" stroke-width="1"/>
+          <text x="120" y="314" text-anchor="middle" font-size="7" fill="#1a3a50" font-family="DM Mono">LH₂ TANK</text>
+          <!-- LOX tank -->
+          <rect x="84" y="358" width="72" height="48" rx="2" fill="#081420" stroke="#112030" stroke-width="1"/>
+          <text x="120" y="386" text-anchor="middle" font-size="7" fill="#1a3a50" font-family="DM Mono">LOX TANK</text>
+          <!-- SLS label -->
+          <text x="120" y="428" text-anchor="middle" font-size="7" fill="#334455" font-family="DM Mono, monospace" letter-spacing="1">SLS CORE</text>
+        </g>
+
+        <!-- Left Solid Rocket Booster -->
+        <g class="part" id="part-srb" data-part="srb">
+          <!-- nose -->
+          <polygon points="36,274 22,274 26,256 32,256" fill="#1e1212" stroke="#3a2020" stroke-width="1"/>
+          <rect x="22" y="274" width="42" height="148" rx="4" fill="#1a1010" stroke="#3a2020" stroke-width="1.5"/>
+          <!-- segment lines -->
+          <line x1="22" y1="310" x2="64" y2="310" stroke="#2a1818" stroke-width="0.5"/>
+          <line x1="22" y1="346" x2="64" y2="346" stroke="#2a1818" stroke-width="0.5"/>
+          <line x1="22" y1="382" x2="64" y2="382" stroke="#2a1818" stroke-width="0.5"/>
+          <text x="43" y="340" text-anchor="middle" font-size="7" fill="#4a2828" font-family="DM Mono" letter-spacing="1">SRB</text>
+          <ellipse cx="43" cy="422" rx="12" ry="6" fill="#0a0808" stroke="#2a1818" stroke-width="1"/>
+        </g>
+
+        <!-- Right Solid Rocket Booster (same part group) -->
+        <g class="part" id="part-srb2" data-part="srb">
+          <polygon points="204,274 218,274 214,256 208,256" fill="#1e1212" stroke="#3a2020" stroke-width="1"/>
+          <rect x="176" y="274" width="42" height="148" rx="4" fill="#1a1010" stroke="#3a2020" stroke-width="1.5"/>
+          <line x1="176" y1="310" x2="218" y2="310" stroke="#2a1818" stroke-width="0.5"/>
+          <line x1="176" y1="346" x2="218" y2="346" stroke="#2a1818" stroke-width="0.5"/>
+          <line x1="176" y1="382" x2="218" y2="382" stroke="#2a1818" stroke-width="0.5"/>
+          <text x="197" y="340" text-anchor="middle" font-size="7" fill="#4a2828" font-family="DM Mono" letter-spacing="1">SRB</text>
+          <ellipse cx="197" cy="422" rx="12" ry="6" fill="#0a0808" stroke="#2a1818" stroke-width="1"/>
+        </g>
+
+        <!-- RS-25 engines -->
+        <g class="part" id="part-rs25" data-part="rs25">
+          <ellipse cx="96"  cy="438" rx="11" ry="5" fill="#060c14" stroke="#142030" stroke-width="1"/>
+          <ellipse cx="120" cy="442" rx="11" ry="5" fill="#060c14" stroke="#142030" stroke-width="1"/>
+          <ellipse cx="144" cy="438" rx="11" ry="5" fill="#060c14" stroke="#142030" stroke-width="1"/>
+        </g>
+
+        <!-- SRB Flames (hidden, shown on select) -->
+        <g id="flames-srb" style="opacity:0;transition:opacity 0.5s">
+          <ellipse cx="43"  cy="432" rx="9"  ry="22" fill="#e05010" opacity="0.9"/>
+          <ellipse cx="43"  cy="444" rx="6"  ry="14" fill="#f08020" opacity="0.8"/>
+          <ellipse cx="43"  cy="452" rx="3"  ry="8"  fill="#ffe040" opacity="0.9"/>
+          <ellipse cx="197" cy="432" rx="9"  ry="22" fill="#e05010" opacity="0.9"/>
+          <ellipse cx="197" cy="444" rx="6"  ry="14" fill="#f08020" opacity="0.8"/>
+          <ellipse cx="197" cy="452" rx="3"  ry="8"  fill="#ffe040" opacity="0.9"/>
+        </g>
+
+        <!-- RS-25 Flames (hidden) -->
+        <g id="flames-rs25" style="opacity:0;transition:opacity 0.5s">
+          <ellipse cx="96"  cy="450" rx="8" ry="18" fill="#3060ff" opacity="0.85"/>
+          <ellipse cx="96"  cy="460" rx="5" ry="11" fill="#80b0ff" opacity="0.8"/>
+          <ellipse cx="120" cy="454" rx="8" ry="18" fill="#3060ff" opacity="0.85"/>
+          <ellipse cx="120" cy="464" rx="5" ry="11" fill="#80b0ff" opacity="0.8"/>
+          <ellipse cx="144" cy="450" rx="8" ry="18" fill="#3060ff" opacity="0.85"/>
+          <ellipse cx="144" cy="460" rx="5" ry="11" fill="#80b0ff" opacity="0.8"/>
+        </g>
+
+      </svg>
+
+      <p class="click-hint" id="click-hint">click any part to explore</p>
+    </div>
+
+    <div class="info-column">
+      <div class="info-card" id="info-card">
+        <div class="info-placeholder">
+          <div class="info-placeholder-line"></div>
+          <div class="info-placeholder-line short"></div>
+          <div class="info-placeholder-line"></div>
+          <div class="info-placeholder-line short"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<script src="app.js"></script>
+<script>
+const partData = {
+  las: {
+    title: "Launch Abort System",
+    manufacturer: "Northrop Grumman",
+    description: "If something goes catastrophically wrong during launch, the LAS fires in milliseconds — pulling the crew capsule away from the exploding rocket at 4g acceleration. It generates more thrust per second than the entire Saturn V first stage. The crew would be unconscious from the force. It has never been needed on a crewed flight.",
+    specs: [
+      ["Abort motor thrust", "400,000 lbf"],
+      ["Activation time", "<300 milliseconds"],
+      ["Pull-away speed", "500 mph in 2 sec"],
+      ["Jettison altitude", "~100,000 ft"],
+      ["Used on Artemis II", "No — jettisoned at T+3m 20s"],
+    ],
+    flames: []
+  },
+  orion: {
+    title: "Orion Crew Module",
+    manufacturer: "Lockheed Martin",
+    description: "The only part of the entire rocket that returns to Earth. Four humans live inside this capsule for the entire 10-day mission — Reid Wiseman, Victor Glover, Christina Koch and Jeremy Hansen. It is pressurised like an aircraft cabin. The heat shield underneath will reach 2,760°C during reentry — hotter than the surface of the Sun. It splashes down in the Pacific and is recovered by the USS San Diego.",
+    specs: [
+      ["Crew capacity", "4 astronauts"],
+      ["Pressurised volume", "8.95 m³"],
+      ["Diameter", "5.03 m"],
+      ["Heat shield material", "Avcoat ablative"],
+      ["Reentry temperature", "2,760 °C"],
+      ["Landing", "Parachute + ocean splashdown"],
+    ],
+    flames: []
+  },
+  esm: {
+    title: "European Service Module",
+    manufacturer: "Airbus / ESA",
+    description: "Built in Bremen, Germany — Europe's biggest contribution to the Artemis programme. This module keeps the crew alive: it provides propulsion, electrical power from four solar wings, oxygen, water, and thermal control. It is the first time a non-American system has powered a crewed American spacecraft. After the crew capsule separates for reentry, the ESM burns up over the Pacific.",
+    specs: [
+      ["Main engine thrust", "26.7 kN"],
+      ["Propellant mass", "8,600 kg"],
+      ["Solar array power", "11.2 kW"],
+      ["Oxygen stored", "~240 kg"],
+      ["Water stored", "~240 kg"],
+      ["Mission endurance", "21+ days"],
+    ],
+    flames: []
+  },
+  icps: {
+    title: "Interim Cryogenic Propulsion Stage",
+    manufacturer: "Boeing / United Launch Alliance",
+    description: "This stage fired its single RL-10 engine for 18 minutes approximately 2 hours after launch — the trans-lunar injection burn that pushed Orion out of Earth orbit toward the Moon. It burns liquid hydrogen at −253°C and liquid oxygen at −183°C. After the burn and separation, the empty stage will drift in a heliocentric orbit around the Sun for years.",
+    specs: [
+      ["Engine", "1× RL-10B-2"],
+      ["Vacuum thrust", "110.1 kN"],
+      ["Specific impulse", "465.5 seconds"],
+      ["Propellants", "LH₂ / LOX (cryogenic)"],
+      ["TLI burn duration", "~18 minutes"],
+      ["Fate", "Heliocentric drift orbit"],
+    ],
+    flames: []
+  },
+  core: {
+    title: "SLS Core Stage",
+    manufacturer: "Boeing",
+    description: "The backbone of the entire vehicle — 65 metres tall on its own, taller than the Statue of Liberty. It holds 980,000 kg of propellant cooled to near absolute zero. Four RS-25 engines burned for 8 minutes 10 seconds after liftoff, consuming propellant at the rate of a swimming pool per minute. After separation it broke apart over the Atlantic Ocean.",
+    specs: [
+      ["Height", "65 m"],
+      ["Diameter", "8.4 m"],
+      ["Propellant load", "980,000 kg"],
+      ["Engines", "4× RS-25"],
+      ["Total thrust", "7,440 kN"],
+      ["Burn duration", "8 min 10 sec"],
+      ["Separation altitude", "~95 km"],
+    ],
+    flames: ["flames-rs25"]
+  },
+  srb: {
+    title: "Solid Rocket Boosters",
+    manufacturer: "Northrop Grumman",
+    description: "Two boosters, each five segments of solid propellant stacked like a tower. Together they generated 75% of total liftoff thrust — more power than any rocket engines before them. The propellant is a rubbery solid mixture called HTPB — once it starts burning it cannot be throttled or stopped. They burned for exactly 126 seconds before separating at 50 km altitude and falling into the Atlantic. Unlike the Space Shuttle SRBs, these are expendable — not recovered.",
+    specs: [
+      ["Thrust per booster", "16,000 kN"],
+      ["Combined liftoff thrust", "32,000 kN"],
+      ["Propellant type", "HTPB solid"],
+      ["Propellant mass each", "~590,000 kg"],
+      ["Burn time", "126 seconds"],
+      ["Separation altitude", "~50 km"],
+      ["Recovery", "None — expendable"],
+    ],
+    flames: ["flames-srb"]
+  },
+  rs25: {
+    title: "RS-25 Main Engines",
+    manufacturer: "Aerojet Rocketdyne",
+    description: "The most efficient rocket engine ever flown on a crewed vehicle. These exact engines flew on Space Shuttle missions up to 27 times before being recertified for Artemis. They burn liquid hydrogen and liquid oxygen — the exhaust is pure steam. The combustion chamber reaches 3,300°C, hotter than the Sun's surface, yet the outside of the engine is cold enough to touch because liquid hydrogen flows through the walls first as coolant. On Artemis II they are expendable — the core stage sinks in the Atlantic after separation.",
+    specs: [
+      ["Number of engines", "4"],
+      ["Vacuum thrust each", "2,279 kN"],
+      ["Specific impulse", "452 seconds"],
+      ["Chamber temperature", "3,300 °C"],
+      ["Throttle range", "67% – 109%"],
+      ["Exhaust product", "H₂O — pure steam"],
+      ["Previous flights", "Up to 27 per engine"],
+    ],
+    flames: ["flames-rs25"]
+  }
+};
+
+const allParts = ['part-las','part-orion','part-esm','part-icps','part-core','part-srb','part-srb2','part-rs25'];
+
+function selectPart(key) {
+  const data = partData[key];
+  if (!data) return;
+
+  // Dim all parts
+  allParts.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.opacity = '0.2';
+  });
+
+  // Highlight selected
+  if (key === 'srb') {
+    document.getElementById('part-srb').style.opacity = '1';
+    document.getElementById('part-srb2').style.opacity = '1';
+  } else {
+    const el = document.getElementById('part-' + key);
+    if (el) el.style.opacity = '1';
+  }
+
+  // Hide all flames
+  ['flames-srb','flames-rs25'].forEach(id => {
+    document.getElementById(id).style.opacity = '0';
+  });
+
+  // Show relevant flames
+  data.flames.forEach(id => {
+    document.getElementById(id).style.opacity = '1';
+  });
+
+  document.getElementById('click-hint').style.opacity = '0';
+
+  // Build info card
+  const specsHTML = data.specs.map(s => `
+    <div class="spec-row">
+      <span class="spec-label">${s[0]}</span>
+      <span class="spec-value">${s[1]}</span>
+    </div>
+  `).join('');
+
+  document.getElementById('info-card').innerHTML = `
+    <div class="info-header">
+      <div class="info-title">${data.title}</div>
+      <div class="info-manufacturer">${data.manufacturer}</div>
+    </div>
+    <p class="info-description">${data.description}</p>
+    <div class="spec-list">${specsHTML}</div>
+    <button class="reset-btn" onclick="resetParts()">← back to full view</button>
+  `;
+}
+
+function resetParts() {
+  allParts.forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.style.opacity = '1';
+  });
+  ['flames-srb','flames-rs25'].forEach(id => {
+    document.getElementById(id).style.opacity = '0';
+  });
+  document.getElementById('click-hint').style.opacity = '1';
+  document.getElementById('info-card').innerHTML = `
+    <div class="info-placeholder">
+      <div class="info-placeholder-line"></div>
+      <div class="info-placeholder-line short"></div>
+      <div class="info-placeholder-line"></div>
+      <div class="info-placeholder-line short"></div>
+    </div>
+  `;
+}
+
+// Attach click handlers
+document.querySelectorAll('.part').forEach(el => {
+  el.addEventListener('click', () => selectPart(el.dataset.part));
+  el.style.cursor = 'pointer';
+  el.style.transition = 'opacity 0.3s';
+});
+</script>
+</body>
+</html>

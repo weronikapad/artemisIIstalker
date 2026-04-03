@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Artemis II — Live Tracker</title>
+<link rel="stylesheet" href="style.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Syne:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+ 
+<nav>
+  <div class="nav-logo">Artemis<span>II</span></div>
+  <div class="nav-links">
+    <a href="index.html" class="active">Trajectory</a>
+    <a href="spacecraft.html">Spacecraft</a>
+  </div>
+  <div class="nav-met" id="nav-met">MET +--h --m --s</div>
+</nav>
+ 
+<main class="trajectory-page">
+ 
+
+ 
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Distance from Earth</div>
+      <div class="stat-value" id="dist-earth">—</div>
+      <div class="stat-unit">km</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Distance to Moon</div>
+      <div class="stat-value" id="dist-moon">—</div>
+      <div class="stat-unit">km</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Velocity</div>
+      <div class="stat-value" id="velocity">—</div>
+      <div class="stat-unit">km/s</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Mission phase</div>
+      <div class="stat-value phase-val" id="phase-card">—</div>
+      <div class="stat-unit" id="data-source-label">—</div>
+    </div>
+  </div>
+ 
+  <div class="canvas-wrap">
+    <canvas id="traj-canvas"></canvas>
+    <div class="canvas-legend">
+      <span class="legend-item"><span class="legend-dot traveled"></span>Traveled path</span>
+      <span class="legend-item"><span class="legend-dot remaining"></span>Remaining</span>
+    </div>
+  </div>
+ 
+</main>
+ 
+<script src="app.js"></script>
+<script>
+const canvas = document.getElementById('traj-canvas');
+const ctx = canvas.getContext('2d');
+ 
+function resize() {
+  canvas.width  = canvas.offsetWidth;
+  canvas.height = canvas.offsetHeight;
+  draw(window._progress || 0.33);
+}
+ 
+function draw(progress) {
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0, 0, W, H);
+ 
+  // Stars
+  if (!window._stars) {
+    window._stars = Array.from({length: 160}, () => ({
+      x: Math.random(), y: Math.random(),
+      r: Math.random() * 1.4 + 0.2,
+      o: Math.random() * 0.7 + 0.1
+    }));
+  }
+  window._stars.forEach(s => {
+    ctx.beginPath();
+    ctx.arc(s.x * W, s.y * H, s.r, 0, Math.PI * 2);
+    ctx.fillStyle = `rgba(255,255,255,${s.o})`;
+    ctx.fill();
+  });
+ 
+  const ex = W * 0.14, ey = H * 0.55;
+  const mx = W * 0.88, my = H * 0.38;
+ 
+   
+ 
+  
+ 
+  // Earth
+  ctx.beginPath(); ctx.arc(ex, ey, 22, 0, Math.PI*2);
+  ctx.fillStyle = '#0d2a5a'; ctx.fill();
+  ctx.strokeStyle = '#1a4a9a'; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.font = '20px sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('🌍', ex, ey + 7);
+ 
+  // Moon
+  ctx.beginPath(); ctx.arc(mx, my, 14, 0, Math.PI*2);
+  ctx.fillStyle = '#1a1a22'; ctx.fill();
+  ctx.strokeStyle = '#3a3a50'; ctx.lineWidth = 1; ctx.stroke();
+  ctx.font = '14px sans-serif';
+  ctx.fillText('🌑', mx, my + 5);
+ 
+  // Labels
+  ctx.fillStyle = 'rgba(255,255,255,0.35)';
+  ctx.font = '11px "DM Mono", monospace';
+  ctx.textAlign = 'center';
+  ctx.fillText('EARTH', ex, ey + 38);
+  ctx.fillText('MOON', mx, my + 28);
+ 
+  // Control points for bezier arc
+  const cp1x = ex + (mx - ex) * 0.28, cp1y = ey - H * 0.52;
+  const cp2x = ex + (mx - ex) * 0.72, cp2y = my - H * 0.38;
+ 
+  function bp(t, p0, p1, p2, p3) {
+    const m = 1 - t;
+    return m*m*m*p0 + 3*m*m*t*p1 + 3*m*t*t*p2 + t*t*t*p3;
+  }
+ 
+  // Dashed remaining path
+  ctx.beginPath();
+  ctx.moveTo(bp(progress, ex+22, cp1x, cp2x, mx), bp(progress, ey, cp1y, cp2y, my+14));
+  for (let i = Math.ceil(progress*80); i <= 80; i++) {
+    const t = i / 80;
+    ctx.lineTo(bp(t, ex+22, cp1x, cp2x, mx), bp(t, ey, cp1y, cp2y, my+14));
+  }
+  ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+  ctx.lineWidth = 1.5;
+  ctx.setLineDash([4, 6]);
+  ctx.stroke();
+  ctx.setLineDash([]);
+ 
+  // Traveled path
+  ctx.beginPath();
+  ctx.moveTo(ex + 22, ey);
+  for (let i = 0; i <= progress * 80; i++) {
+    const t = i / 80;
+    ctx.lineTo(bp(t, ex+22, cp1x, cp2x, mx), bp(t, ey, cp1y, cp2y, my+14));
+  }
+  ctx.strokeStyle = 'rgba(255,255,255,0.75)';
+  ctx.lineWidth = 1.5;
+  ctx.stroke();
+ 
+  // Orion capsule dot
+  const sx = bp(progress, ex+22, cp1x, cp2x, mx);
+  const sy = bp(progress, ey, cp1y, cp2y, my+14);
+ 
+  // Pulse rings
+  const now = Date.now();
+  for (let i = 0; i < 3; i++) {
+    const age = ((now / 1200 + i / 3) % 1);
+    ctx.beginPath();
+    ctx.arc(sx, sy, 6 + age * 22, 0, Math.PI * 2);
+    ctx.strokeStyle = `rgba(255,200,80,${0.25 * (1 - age)})`;
+    ctx.lineWidth = 1;
+    ctx.stroke();
+  }
+ 
+  ctx.beginPath(); ctx.arc(sx, sy, 5, 0, Math.PI * 2);
+  ctx.fillStyle = '#f0a500'; ctx.fill();
+  ctx.strokeStyle = '#ffcc60'; ctx.lineWidth = 1.5; ctx.stroke();
+ 
+  // Orion label
+  ctx.fillStyle = 'rgba(255,200,80,0.9)';
+  ctx.font = '10px "DM Mono", monospace';
+  ctx.textAlign = 'left';
+  ctx.fillText('ORION', sx + 10, sy - 6);
+ 
+  requestAnimationFrame(() => draw(window._progress || 0.33));
+}
+ 
+window.addEventListener('resize', resize);
+resize();
+</script>
+</body>
+</html>
