@@ -9,7 +9,7 @@ backend_dir = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, backend_dir)
 
 try:
-    from backend.artemis import fetch_artemis_data
+    from nasa import fetch_artemis_data
     print("Imported fetch_artemis_data from nasa.py")
 except ImportError as e:
     print(f"Failed to import from nasa.py: {e}")

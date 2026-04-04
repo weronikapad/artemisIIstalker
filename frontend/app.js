@@ -1,6 +1,6 @@
 
 
-const API_URL = 'http://localhost:5000/api/artemis';
+const API_URL = '/api/artemis';
 const REFRESH_INTERVAL_MS = 30000;
 
 async function fetchAndUpdate() {

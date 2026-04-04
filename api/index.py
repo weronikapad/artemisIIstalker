@@ -5,7 +5,7 @@ import os
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..', 'backend'))
 
-from artemis import fetch_artemis_data
+from backend.nasa import fetch_artemis_data
 
 app = Flask(__name__)
 CORS(app)
